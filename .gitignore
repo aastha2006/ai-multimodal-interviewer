@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# OCR/STT Models & Temp Files
+temp_uploads/
+*.onnx
+*.pdmodel
+*.pdiparams
+
+# IDEs
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

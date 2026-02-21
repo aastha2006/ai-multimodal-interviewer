@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+google-generativeai
+openai-whisper
+paddleocr
+paddlepaddle
+pytesseract
+pydantic
+python-dotenv

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Automated Interviewer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Automated Interviewer</h1>
+            <p>Upload your project screenshot and an audio explanation to begin the mock interview.</p>
+        </header>
+
+        <main class="card">
+            <form id="interviewForm">
+                <div class="form-group">
+                    <label for="image">Project Screenshot (Image)</label>
+                    <input type="file" id="image" accept="image/*" required>
+                    <small>Upload a slide, code snippet, or UI screenshot.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="audio">Project Explanation (Audio)</label>
+                    <input type="file" id="audio" accept="audio/*" required>
+                    <small>Upload a recording of you explaining the project.</small>
+                </div>
+
+                <button type="submit" id="submitBtn">Analyze & Interview</button>
+            </form>
+
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <p>Analyzing project content, transcribing audio, and generating evaluation...</p>
+            </div>
+
+            <div id="results" class="hidden">
+                <hr>
+                <h2>Interview Results</h2>
+                
+                <section class="result-section">
+                    <h3>Follow-up Question</h3>
+                    <div class="highlight-box" id="followUpQuestion"></div>
+                </section>
+
+                <div class="scores-container">
+                    <div class="score-card">
+                        <span class="score-label">Technical Depth</span>
+                        <span class="score-value" id="technicalDepth">0</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">Clarity</span>
+                        <span class="score-value" id="clarity">0</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">Understanding</span>
+                        <span class="score-value" id="understanding">0</span>
+                    </div>
+                </div>
+
+                <section class="result-section">
+                    <h3>Gaps Detected</h3>
+                    <ul id="gapsDetected"></ul>
+                </section>
+
+                <div class="grid-columns">
+                    <section class="result-section">
+                        <h3>Strengths</h3>
+                        <ul id="strengths" class="list-green"></ul>
+                    </section>
+                    <section class="result-section">
+                        <h3>Weaknesses</h3>
+                        <ul id="weaknesses" class="list-red"></ul>
+                    </section>
+                </div>
+
+                <section class="result-section">
+                    <h3>Feedback</h3>
+                    <p id="feedbackText"></p>
+                </section>
+
+                <section class="result-section">
+                    <button class="toggle-btn" onclick="toggleDetails()">View Full Extraction</button>
+                    <div id="fullDetails" class="hidden">
+                        <h4>Extracted context (OCR)</h4>
+                        <pre id="extractedContext"></pre>
+                        <h4>Transcript (STT)</h4>
+                        <pre id="transcriptText"></pre>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 AI Automated Interviewer MVP</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
