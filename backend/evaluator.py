@@ -16,6 +16,7 @@ class EvaluationResponse(BaseModel):
     technical_depth: int
     clarity: int
     implementation_understanding: int
+    originality: int
     strengths: List[str]
     weaknesses: List[str]
     missing_topics: List[str]
@@ -27,33 +28,34 @@ def evaluate_explanation(extracted_context: str, transcript: str) -> dict:
     """
     if not api_key:
         return {
-            "technical_depth": 0, "clarity": 0, "implementation_understanding": 0,
+            "technical_depth": 0, "clarity": 0, "implementation_understanding": 0, "originality": 0,
             "strengths": ["API Key missing"], "weaknesses": ["API Key missing"],
             "missing_topics": ["API Key missing"], "feedback": "Please set GOOGLE_API_KEY in .env file."
         }
 
     prompt = f"""
-    Evaluate the student explanation based on the project context.
+    Evaluate the student explanation based on the project context provided.
     
-    Project Context:
+    Project Context (from OCR):
     {extracted_context}
     
-    Student Explanation:
+    Student Explanation (from Audio):
     {transcript}
     
-    Evaluate the student explanation on:
-    - Technical Depth (1-10)
-    - Clarity (1-10)
-    - Implementation Understanding (1-10)
+    Evaluate the student on the following metrics (1-10):
+    - Technical Depth: How deeply they understand the underlying technology.
+    - Clarity: How well they communicate complex ideas.
+    - Implementation Understanding: How well they explain the 'how' and 'why' of the implementation.
+    - Originality: How much the work feels unique or follows standard boilerplate.
 
     Also provide:
     - Strengths (list)
     - Weaknesses (list)
-    - Missing topics (list)
-    - Short feedback paragraph.
+    - Missing topics (list of technical terms from OCR context that were not mentioned)
+    - Short feedback paragraph with improvement suggestions.
 
     Return structured JSON only with the following keys:
-    "technical_depth", "clarity", "implementation_understanding", "strengths", "weaknesses", "missing_topics", "feedback"
+    "technical_depth", "clarity", "implementation_understanding", "originality", "strengths", "weaknesses", "missing_topics", "feedback"
     """
     
     try:
@@ -69,6 +71,7 @@ def evaluate_explanation(extracted_context: str, transcript: str) -> dict:
             "technical_depth": 0,
             "clarity": 0,
             "implementation_understanding": 0,
+            "originality": 0,
             "strengths": ["Analysis failed"],
             "weaknesses": ["Analysis failed"],
             "missing_topics": ["Analysis failed"],

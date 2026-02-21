@@ -37,7 +37,7 @@ document.getElementById('interviewForm').addEventListener('submit', async (e) =>
 
         const data = await response.json();
         renderResults(data);
-        
+
     } catch (error) {
         console.error("Error:", error);
         alert(`An error occurred: ${error.message}`);
@@ -58,6 +58,7 @@ function renderResults(data) {
     document.getElementById('technicalDepth').textContent = data.scores.technical_depth;
     document.getElementById('clarity').textContent = data.scores.clarity;
     document.getElementById('understanding').textContent = data.scores.implementation_understanding;
+    document.getElementById('originality').textContent = data.scores.originality;
 
     // Populate Gaps
     const gapsList = document.getElementById('gapsDetected');

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body>
     <div class="container">
         <header>
@@ -39,7 +41,7 @@
             <div id="results" class="hidden">
                 <hr>
                 <h2>Interview Results</h2>
-                
+
                 <section class="result-section">
                     <h3>Follow-up Question</h3>
                     <div class="highlight-box" id="followUpQuestion"></div>
@@ -57,6 +59,10 @@
                     <div class="score-card">
                         <span class="score-label">Understanding</span>
                         <span class="score-value" id="understanding">0</span>
+                    </div>
+                    <div class="score-card">
+                        <span class="score-label">Originality</span>
+                        <span class="score-value" id="originality">0</span>
                     </div>
                 </div>
 
@@ -92,11 +98,12 @@
                 </section>
             </div>
         </main>
-        
+
         <footer>
             <p>&copy; 2026 AI Automated Interviewer MVP</p>
         </footer>
     </div>
     <script src="script.js"></script>
 </body>
+
 </html>

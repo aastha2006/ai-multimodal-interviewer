@@ -92,7 +92,8 @@ async def conduct_interview(image: UploadFile = File(...), audio: UploadFile = F
             "scores": {
                 "technical_depth": evaluation.get("technical_depth", 0),
                 "clarity": evaluation.get("clarity", 0),
-                "implementation_understanding": evaluation.get("implementation_understanding", 0)
+                "implementation_understanding": evaluation.get("implementation_understanding", 0),
+                "originality": evaluation.get("originality", 0)
             },
             "gaps_detected": gaps,
             "strengths": evaluation.get("strengths", []),
